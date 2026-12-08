@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.angular/
+.taste-skill/
+.tmp/
+.env
+*.base64
+out-tsc/
+

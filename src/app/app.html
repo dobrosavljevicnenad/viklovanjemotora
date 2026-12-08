@@ -1,0 +1,12 @@
+<a href="#sadrzaj" class="skip">Pređi na sadržaj</a>
+<header class="top"><div class="wrap bar">
+  <a class="logo" href="/" aria-label="Djordjevic, početna"><img src="/znak.svg" width="43" height="43" alt=""><span>Djordjevic<small>Servis elektromotora</small></span></a>
+  <nav aria-label="Glavna navigacija" id="glavni-meni" [class.open]="menu()"><a href="/servis-elektromotora">Usluge</a><a href="/cenovnik">Cena viklovanja</a><a href="/vodici">Vodiči</a><a href="/kontakt">Kontakt</a></nav>
+  <div class="head-actions">@if(business.phone){<a class="btn dark" [href]="'tel:'+business.phone" (click)="analytics.track('phone_click')">Pozovite servis</a>} @else {<a class="btn dark" href="/kontakt">Upit za servis <span aria-hidden="true">↗</span></a>}
+  <button class="menu-toggle" type="button" aria-controls="glavni-meni" [attr.aria-expanded]="menu()" [attr.aria-label]="menu()?'Zatvori meni':'Otvori meni'" (click)="menu.set(!menu())"><span></span><span></span></button></div>
+</div></header>
+<main id="sadrzaj" tabindex="-1"><router-outlet/></main>
+<footer><div class="wrap foot"><div><a class="logo" href="/"><img src="/znak.svg" width="40" height="40" alt=""><span>Djordjevic<small>Servis elektromotora</small></span></a><p>Radionica u Smederevu · Od 1992.</p></div><nav aria-label="Navigacija u podnožju"><a href="/servis-elektromotora">Servis</a><a href="/cenovnik">Cena</a><a href="/vodici">Vodiči</a><a href="/kontakt">Kontakt</a><a href="/privatnost">Privatnost</a>@if(analytics.available){<button (click)="preferences.set(!preferences())">Podešavanja statistike</button>}</nav></div>
+@defer (when preferences()) {@if(preferences()){<vm-preferences/>}}
+</footer>
+

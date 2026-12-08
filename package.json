@@ -1,0 +1,42 @@
+{
+  "name": "viklovanjemotora",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^22.22.3 || ^24.15.0 || ^26.0.0"
+  },
+  "scripts": {
+    "start": "ng serve",
+    "build": "ng build",
+    "serve": "node dist/viklovanjemotora/server/server.mjs",
+    "typecheck": "tsc -p tsconfig.app.json --noEmit",
+    "lint": "eslint src scripts",
+    "test": "node --test tests/*.test.mjs",
+    "audit": "node scripts/audit.mjs"
+  },
+  "dependencies": {
+    "@angular/common": "22.3.2",
+    "@angular/compiler": "22.3.2",
+    "@angular/core": "22.3.2",
+    "@angular/platform-browser": "22.3.2",
+    "@angular/platform-server": "22.3.2",
+    "@angular/router": "22.3.2",
+    "@angular/ssr": "22.3.0",
+    "express": "^5.1.0",
+    "rxjs": "~7.8.2",
+    "sharp": "0.34.5",
+    "tslib": "^2.8.1"
+  },
+  "devDependencies": {
+    "@angular/build": "22.3.0",
+    "@angular/cli": "22.3.0",
+    "@angular/compiler-cli": "22.3.2",
+    "@types/express": "^5.0.1",
+    "@types/node": "^24.0.0",
+    "eslint": "9.39.4",
+    "typescript-eslint": "^8.58.1",
+    "typescript": "~6.0.3",
+    "node": "24.23.0"
+  }
+}
