@@ -12,7 +12,7 @@ Discovery used grouped Serbian queries for rewinding, price, repair, overhaul, p
 | viklovanje ili novi elektromotor, isplativost popravke motora | Decide between repair and replacement | /vodici/popravka-ili-zamena |
 | zahtev za ponudu, slanje slike pločice | Transaction | /kontakt |
 | viklovanje industrijskih elektromotora, viklovanje pumpi, viklovanje potapajuće pumpe | Specialist capability | Defer dedicated URLs pending workshop confirmation. Collect application in the quote. |
-| viklovanje motora Smederevo, viklovanje motora Beograd, preuzimanje elektromotora | Local availability | /kontakt only after actual location or coverage is confirmed |
+| viklovanje motora Smederevo, viklovanje motora Beograd, preuzimanje elektromotora | Local availability | The homepage owns the confirmed Smederevo commercial query. /kontakt owns contact and arrival details. Defer Beograd and pickup claims pending confirmation |
 | motor zuji i ne pokreće se, motor izbacuje zaštitu | Describe symptoms | /servis-elektromotora, expand only with technician review |
 
 The strongest candidates for **lower relative competition** are the narrow quote-preparation phrases about rpm, the nameplate and bearing exclusions. This is a hypothesis from the inspected competitors' coverage. Validate demand and competition before commissioning extra URLs. Avoid a separate “šta je viklovanje” or “koliko košta” post duplicating the homepage or pricing page.
@@ -20,3 +20,4 @@ The strongest candidates for **lower relative competition** are the narrow quote
 ## Quantification worksheet
 
 Use Keyword Planner with Serbia, Serbian and Google only. Export exact phrases and close variants, monthly ranges and seasonal history. Ads competition measures advertiser activity. Compare Trends over five years in Serbia for viklovanje and premotavanje, preserving low-data results. Group Latin, Cyrillic and common spelling variants under one topic. Record source, date, territory, match grouping and currency. Reconcile search-result overlap for each proposed pair of pages. In Search Console filter country Serbia, compare query/page pairs over 28 and 90 days, merge overlapping answers if two URLs alternate for the same intent.
+

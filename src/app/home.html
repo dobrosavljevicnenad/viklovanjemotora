@@ -1,7 +1,149 @@
-<section class="hero"><div class="hero-image"><img ngSrc="stator" ngSrcset="640w, 1000w, 1500w" sizes="(max-width: 650px) 100vw, 62vw" width="1500" height="1000" priority alt="Ilustrativni prikaz otvorenog statora sa bakarnim namotajima"></div><div class="wrap hero-inner"><div class="hero-copy"><h1>Viklovanje <br>motora<span class="stop">.</span></h1><p>Viklovanje i servis elektromotora u radionici Djordjevic u Smederevu. Opišite kvar i saznajte šta je potrebno za popravku.</p><div class="actions"><a class="btn copper" href="/kontakt">Zatražite procenu <span aria-hidden="true">↗</span></a>@if(business.phone){<a class="hero-link" [href]="'tel:'+business.phone" (click)="analytics.track('phone_click')">Pozovite servis</a>}@else{<a class="hero-link" href="/cenovnik">Cena viklovanja <span aria-hidden="true">→</span></a>}</div></div><span class="photo-caption">Bakarni namotaji statora</span></div></section>
-<div class="quick"><nav class="wrap quick-grid" aria-label="Brzi pristup"><a href="/servis-elektromotora"><span class="mini-icon" aria-hidden="true">⌁</span>Servis i remont <span aria-hidden="true">↗</span></a><a href="/cenovnik"><span class="mini-icon" aria-hidden="true">≋</span>Kako se formira cena <span aria-hidden="true">↗</span></a><a href="/vodici/natpisna-plocica"><span class="mini-icon" aria-hidden="true">▤</span>Podaci sa pločice <span aria-hidden="true">↗</span></a></nav></div>
-<section class="wrap home-section split"><div><h2>Koji motor <br>imate?</h2><p class="intro">Izaberite tip elektromotora i pogledajte šta je potrebno za prvu procenu.</p></div><div class="motor-choices">@for(m of motors; track m.id){<details name="vrsta" [open]="$first"><summary>{{m.name}}<span aria-hidden="true">+</span></summary><div><p>{{m.text}}</p><a class="text-link" [href]="'/kontakt?tip='+m.id">Pošaljite upit <span aria-hidden="true">→</span></a></div></details>}</div></section>
-<section class="pale"><div class="wrap home-section split"><div><h2>Kada je potrebno viklovanje?</h2><p class="intro">Viklovanje elektromotora je izrada novog namotaja kojim se zamenjuje oštećeni. Odluka zavisi od nalaza pregleda.</p><a class="text-link" href="/servis-elektromotora">Šta obuhvata pregled <span aria-hidden="true">→</span></a></div><div class="notes"><h3>Motor se zaustavlja</h3><p>Zabeležite da li se to dešava odmah po uključenju ili tek pod opterećenjem. Isti simptom može imati različite uzroke.</p><h3>Oseća se miris paljevine</h3><p>Prekinite rad i nemojte ponovo pokretati motor radi provere. Opišite šta ste primetili pre zaustavljanja.</p><h3>Popravka ili novi motor?</h3><p>U poređenje uključite ugradnju, prilagođavanje pogonu i trajanje zastoja.</p><a class="text-link" href="/vodici/popravka-ili-zamena">Uporedite mogućnosti →</a></div></div></section>
-<section class="wrap home-section split"><div><h2>Pre slanja upita</h2><p class="intro">Odgovori na pitanja koja utiču na dogovor sa servisom.</p></div><div class="motor-choices"><details><summary>Kako da saznam cenu?<span aria-hidden="true">+</span></summary><div><p>Pošaljite oznaku, snagu i opis kvara. Posebno pitajte za delove, ispitivanje i transport.</p><a href="/cenovnik">Od čega zavisi cena</a></div></details><details><summary>Koliko traje popravka?<span aria-hidden="true">+</span></summary><div><p>Rok zavisi od nalaza, dostupnosti delova i termina za ispitivanje. Navedite datum do kojeg vam je motor potreban i zatražite potvrdu roka nakon pregleda.</p></div></details><details><summary>Šta ako pločica nije čitljiva?<span aria-hidden="true">+</span></summary><div><p>U upitu navedite uređaj koji motor pokreće i oznaku modela iz dokumentacije, ako je imate.</p><a href="/vodici/natpisna-plocica">Vodič za natpisnu pločicu</a></div></details></div></section>
-
-
+<section class="hero">
+  <div class="hero-image">
+    <img
+      ngSrc="stator"
+      ngSrcset="640w, 1000w, 1500w"
+      sizes="(max-width: 650px) 100vw, 62vw"
+      width="1500"
+      height="1000"
+      priority
+      alt="Ilustrativni prikaz otvorenog statora sa bakarnim namotajima"
+    />
+  </div>
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <h1>Viklovanje <br />motora<span class="stop">.</span></h1>
+      <p>
+        Viklovanje i servis elektromotora u radionici Djordjevic u Smederevu.
+        Opišite kvar i saznajte šta je potrebno za popravku.
+      </p>
+      <div class="actions">
+        <a class="btn copper" href="/kontakt"
+          >Zatražite procenu <span aria-hidden="true">↗</span></a
+        >
+        @if (business.phone) {
+          <a
+            class="hero-link"
+            [href]="'tel:' + business.phone"
+            (click)="analytics.track('phone_click')"
+            >Pozovite servis <span aria-hidden="true">→</span></a
+          >
+        } @else {
+          <a class="hero-link" href="/cenovnik"
+            >Cena viklovanja <span aria-hidden="true">→</span></a
+          >
+        }
+      </div>
+    </div>
+    <span class="photo-caption">Bakarni namotaji statora</span>
+  </div>
+</section>
+<div class="quick">
+  <nav class="wrap quick-grid" aria-label="Brzi pristup">
+    <a href="/servis-elektromotora"
+      ><span class="mini-icon" aria-hidden="true">⌁</span>Servis i remont
+      <span aria-hidden="true">↗</span></a
+    ><a href="/cenovnik"
+      ><span class="mini-icon" aria-hidden="true">≋</span>Kako se formira cena
+      <span aria-hidden="true">↗</span></a
+    ><a href="/vodici/natpisna-plocica"
+      ><span class="mini-icon" aria-hidden="true">▤</span>Podaci sa pločice
+      <span aria-hidden="true">↗</span></a
+    >
+  </nav>
+</div>
+<section class="wrap home-section split">
+  <div>
+    <h2>Koji motor <br />imate?</h2>
+    <p class="intro">
+      Izaberite tip elektromotora i pogledajte šta je potrebno za prvu procenu.
+    </p>
+  </div>
+  <div class="motor-choices">
+    @for (m of motors; track m.id) {
+      <details name="vrsta" [open]="$first">
+        <summary>{{ m.name }}<span aria-hidden="true">+</span></summary>
+        <div>
+          <p>{{ m.text }}</p>
+          <a class="text-link" [href]="'/kontakt?tip=' + m.id"
+            >Pošaljite upit <span aria-hidden="true">→</span></a
+          >
+        </div>
+      </details>
+    }
+  </div>
+</section>
+<section class="pale">
+  <div class="wrap home-section split">
+    <div>
+      <h2>Kada je potrebno viklovanje?</h2>
+      <p class="intro">
+        Viklovanje elektromotora je izrada novog namotaja kojim se zamenjuje
+        oštećeni. Odluka zavisi od nalaza pregleda.
+      </p>
+      <a class="text-link" href="/servis-elektromotora"
+        >Šta obuhvata pregled <span aria-hidden="true">→</span></a
+      >
+    </div>
+    <div class="notes">
+      <h3>Motor se zaustavlja</h3>
+      <p>
+        Zabeležite da li se to dešava odmah po uključenju ili tek pod
+        opterećenjem. Isti simptom može imati različite uzroke.
+      </p>
+      <h3>Oseća se miris paljevine</h3>
+      <p>
+        Prekinite rad i nemojte ponovo pokretati motor radi provere. Opišite šta
+        ste primetili pre zaustavljanja.
+      </p>
+      <h3>Popravka ili novi motor?</h3>
+      <p>
+        U poređenje uključite ugradnju, prilagođavanje pogonu i trajanje
+        zastoja.
+      </p>
+      <a class="text-link" href="/vodici/popravka-ili-zamena"
+        >Uporedite mogućnosti →</a
+      >
+    </div>
+  </div>
+</section>
+<section class="wrap home-section split">
+  <div>
+    <h2>Pre slanja upita</h2>
+    <p class="intro">Odgovori na pitanja koja utiču na dogovor sa servisom.</p>
+  </div>
+  <div class="motor-choices">
+    <details>
+      <summary>Kako da saznam cenu?<span aria-hidden="true">+</span></summary>
+      <div>
+        <p>
+          Pošaljite oznaku, snagu i opis kvara. Posebno pitajte za delove,
+          ispitivanje i transport.
+        </p>
+        <a href="/cenovnik">Od čega zavisi cena</a>
+      </div>
+    </details>
+    <details>
+      <summary>Koliko traje popravka?<span aria-hidden="true">+</span></summary>
+      <div>
+        <p>
+          Rok zavisi od nalaza, dostupnosti delova i termina za ispitivanje.
+          Navedite datum do kojeg vam je motor potreban i zatražite potvrdu roka
+          nakon pregleda.
+        </p>
+      </div>
+    </details>
+    <details>
+      <summary>
+        Šta ako pločica nije čitljiva?<span aria-hidden="true">+</span>
+      </summary>
+      <div>
+        <p>
+          U upitu navedite uređaj koji motor pokreće i oznaku modela iz
+          dokumentacije, ako je imate.
+        </p>
+        <a href="/vodici/natpisna-plocica">Vodič za natpisnu pločicu</a>
+      </div>
+    </details>
+  </div>
+</section>

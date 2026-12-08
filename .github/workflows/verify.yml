@@ -1,0 +1,34 @@
+name: Verify website
+on: [push, pull_request]
+jobs:
+  production:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run lint && npm run typecheck && npm test && npm run build
+      - run: npm run test:http
+      - name: Check production responses and browser journeys
+        run: |
+          SITE_ENV=production npm run serve > "$RUNNER_TEMP/site.log" 2>&1 &
+          for attempt in {1..25}; do curl -fsS http://127.0.0.1:4000/ > /dev/null && break; sleep 1; done
+          npm run audit
+          npm run audit:browser
+          mkdir -p .tmp
+          for route in home cenovnik kontakt; do
+            path="/$route"
+            if [ "$route" = home ]; then path="/"; fi
+            npx --no-install lighthouse "http://127.0.0.1:4000$path" --quiet --chrome-flags="--headless" --output=json --output-path=".tmp/lighthouse-$route.json"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: website-audits
+          path: |
+            .tmp/screens
+            .tmp/lighthouse-*.json

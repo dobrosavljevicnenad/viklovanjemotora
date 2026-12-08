@@ -1,24 +1,387 @@
-<div class="wrap"><vm-crumb/></div>
-@switch(page.kind){
-@case('service'){
-<header class="wrap page-title"><h1>Servis elektromotora</h1><p>Motor koji bruji, teško kreće ili se pregreva zahteva pregled. Dobar opis ponašanja pomaže da se odredi šta prvo treba proveriti.</p></header>
-<div class="wrap columns"><article class="prose"><h2>Od simptoma do pregleda</h2><p>Zabeležite kada je motor poslednji put radio uobičajeno, šta je pokretao i da li je do promene došlo naglo. Ako se oseća paljevina, čuje struganje ili se zaštita ponovo aktivira, zaustavite uređaj i prepustite proveru stručnoj osobi.</p>
-<table><caption>Šta reći servisu</caption><thead><tr><th>Šta ste primetili</th><th>Koristan detalj</th></tr></thead><tbody><tr><td>Motor se zaustavlja</td><td>Odmah pri pokretanju ili posle određenog vremena?</td></tr><tr><td>Promenio se zvuk</td><td>Da li se zvuk menja sa opterećenjem?</td></tr><tr><td>Aktivira se zaštita</td><td>Koji uređaj se isključio i šta je prethodilo prekidu?</td></tr></tbody></table>
-<h2>Popravka, viklovanje ili remont</h2><p>Pregled obuhvata procenu električnog i mehaničkog stanja. Uzrok može biti u namotaju, ležajevima, napajanju ili uređaju koji motor pokreće. Miris ili zvuk sami po sebi nisu dovoljni za odluku o premotavanju.</p><p>Kod viklovanja se oštećeni namotaj zamenjuje novim. Remont može obuhvatiti i druge zahvate, poput zamene ležajeva ili popravke ležišta. Tražite da se u ponudi pojedinačno navedu predloženi radovi i ispitivanja.</p><h2>Pre vraćanja u pogon</h2><p>Pitajte šta je utvrđeno, šta je zamenjeno i postoji li zapis o završnoj proveri. Ako je kvar povezan sa opterećenjem ili napajanjem, dogovorite proveru pogona pre ponovnog puštanja motora u rad.</p><a href="/cenovnik">Kako se formira cena popravke →</a></article><aside class="aside"><h2>Pripremite upit</h2><p>Snaga, tip motora i kratak opis kvara daju servisu polazne podatke.</p><a class="btn copper" href="/kontakt">Zatražite procenu ↗</a></aside></div>}
-@case('price'){
-<header class="wrap page-title"><h1>Cena viklovanja motora</h1><p>Dva motora iste snage mogu zahtevati različit obim rada. Za korisnu ponudu potrebni su podaci sa pločice i opis kvara.</p></header>
-<div class="wrap columns"><article class="prose"><h2>Šta utiče na cenu?</h2><table><thead><tr><th>Podatak</th><th>Zašto je važan</th></tr></thead><tbody><tr><td>Snaga i broj obrtaja</td><td>Pomažu pri identifikaciji izvedbe motora i odgovarajućeg namotaja.</td></tr><tr><td>Broj faza i oznaka tipa</td><td>Razlikuju monofazne i trofazne izvedbe i modele iste snage.</td></tr><tr><td>Stanje posle pregleda</td><td>Ležajevi, ležišta ili oštećenja kućišta mogu zahtevati dodatni rad.</td></tr><tr><td>Preuzimanje i ugradnja</td><td>Transport, demontažu i vraćanje u pogon treba posebno dogovoriti.</td></tr></tbody></table><h2>Kako da uporedite dve ponude</h2><p>Proverite da li obe obuhvataju isti posao. Zatražite iznos za viklovanje, spisak delova, cenu dodatnih zahvata, podatak o PDV-u i uslove ispitivanja. Razjasnite ko odobrava radove ako se posle rastavljanja otkrije još jedno oštećenje.</p><h2>Primer korisnog upita</h2><blockquote>„Na pločici piše 2,2 kW i 1.420 o/min. Trofazni motor pokreće ventilator. Zaštita se aktivira nakon nekoliko minuta rada. Koji podaci su vam još potrebni za procenu?”</blockquote><p>Ako ne znate snagu ili broj obrtaja, pošaljite <a href="/vodici/natpisna-plocica">fotografiju natpisne pločice</a>.</p><h2>Kada se dogovara rok?</h2><p>Navedite do kada vam je motor potreban. Pitajte kada može na pregled, kada dobijate konačnu ponudu i od kog trenutka se računa rok popravke.</p></article><aside class="aside"><h2>Ponuda za vaš motor</h2><p>Priložite oznaku motora i navedite da li uz viklovanje treba razmotriti dodatne radove.</p><a class="btn copper" href="/kontakt">Pošaljite upit ↗</a></aside></div>}
-@case('guides'){
-<header class="wrap page-title"><h1>Vodiči za elektromotore</h1><p>Kako prepoznati motor i kako uporediti popravku sa zamenom pre nego što dogovorite sledeći korak.</p></header>
-<div class="wrap guide-list"><a href="/vodici/natpisna-plocica"><div><h2>Kako se čita natpisna pločica</h2><p>Gde pronaći snagu, napon i broj obrtaja za upit.</p></div><span aria-hidden="true">↗</span></a><a href="/vodici/popravka-ili-zamena"><div><h2>Popravka ili novi motor?</h2><p>Šta ulazi u ukupnu cenu vraćanja pogona u rad.</p></div><span aria-hidden="true">↗</span></a></div>}
-@case('article'){
-<header class="wrap page-title"><h1>{{page.path.endsWith('plocica')?'Kako se čita natpisna pločica':'Popravka ili novi motor?'}}</h1><p>{{page.path.endsWith('plocica')?'Mala metalna pločica na kućištu sadrži podatke koji servisu pomažu da prepozna motor. Dobra fotografija često je dovoljna za prvi razgovor.':'Cena novog elektromotora je samo jedna stavka. Uporedite ukupni trošak i vreme potrebno da mašina ponovo radi.'}}</p></header><div class="wrap columns"><article class="prose">
-@if(page.path.endsWith('plocica')){
-<h2>Oznake koje treba prepisati</h2><table><thead><tr><th>Oznaka</th><th>Značenje za upit</th></tr></thead><tbody><tr><td>Tip ili model</td><td>Prepišite celu oznaku proizvođača, uključujući slova iza brojeva.</td></tr><tr><td>kW</td><td>Nazivna snaga motora. Sačuvajte decimalni zarez.</td></tr><tr><td>V i Hz</td><td>Nazivni napon i frekvencija. Ako ima više redova, fotografišite sve redove zajedno.</td></tr><tr><td>r/min ili o/min</td><td>Nazivni broj obrtaja u minuti. Prepišite stvarnu vrednost sa pločice.</td></tr><tr><td>1~ ili 3~</td><td>Oznaka monofaznog ili trofaznog motora kada je proizvođač navede.</td></tr></tbody></table><h2>Kako fotografisati pločicu</h2><p>Sačekajte da uređaj bude bezbedno zaustavljen. Snimite pločicu pravo ispred sebe tako da se vide sva četiri ugla. Ako metal odbija svetlost, promenite položaj telefona. Uvećajte snimak i proverite možete li pročitati najmanja slova.</p><p>Ako bi pristup pločici zahtevao skidanje zaštite ili otvaranje priključne kutije, koristite dokumentaciju uređaja. Za slanje upita dovoljno je navesti i da je podatak nepoznat.</p><h2>Kada postoje dva napona</h2><p>Na pločici se uz različite napone mogu pojaviti oznake Δ i Y. Prosledite ceo red sa naponom, strujom i frekvencijom. Izbor načina povezivanja prepustite stručnoj osobi koja ima podatke o mreži i pogonu.</p><p>Tehnički primer daje <a href="https://library.e.abb.com/public/aade5fe156485e36c12578be00230728/EN_ACH550_02_UM_C_LowScreenRes.pdf">ABB priručnik u odeljku o identifikaciji motora</a>.</p>
-}@else{
-<h2>Stavite obe opcije na isti papir</h2><table><thead><tr><th>Stavka</th><th>Pitanje za poređenje</th></tr></thead><tbody><tr><td>Rad i delovi</td><td>Šta obuhvata popravka i šta uključuje cena zamene?</td></tr><tr><td>Ugradnja</td><td>Odgovaraju li osovina, prirubnica, postolje i prostor?</td></tr><tr><td>Radni uslovi</td><td>Odgovaraju li brzina, način hlađenja i režim rada?</td></tr><tr><td>Zastoj</td><td>Kada motor može da se preuzme i kada je moguće puštanje u rad?</td></tr></tbody></table><h2>Kada popravka zaslužuje procenu</h2><p>Kod motora sa posebnom osovinom ili prirubnicom, novi model može tražiti prepravku mašine. Zatražite procenu postojećeg motora i proverite dostupnost zamene koja zaista odgovara priključcima i radnim uslovima.</p><h2>Kada razmotriti zamenu</h2><p>Ako su oštećeni i namotaj i mehanički delovi, odvojeno uporedite trošak svakog zahvata. Za motor koji radi mnogo sati godišnje zatražite i podatke o efikasnosti ponuđene zamene. Procena potrošnje traži stvarno opterećenje i sate rada.</p><h2>Šta tražiti uz ponudu</h2><p>Dogovorite šta će servis ispitati posle popravke, ko organizuje ugradnju i šta pokrivaju uslovi garancije. Univerzalan procenat cene novog motora nije dovoljan za odluku o vašem pogonu.</p><p>O značaju završne provere govore <a href="https://easa.com/training/private-webinars/article/guidelines-for-maintaining-motor-efficiency-during-rebuilding">EASA smernice za remont elektromotora</a>.</p>
-}<p class="byline">Djordjevic · <time datetime="2026-12-08">8. decembar 2026.</time></p></article><aside class="aside"><h2>Sledeći korak</h2><p>Sa podacima o motoru možete da proverite šta ulazi u ponudu.</p><a class="text-link" href="/cenovnik">Cena viklovanja →</a><br><a class="btn copper" href="/kontakt">Zatražite procenu ↗</a></aside></div>}
-@case('privacy'){<header class="wrap page-title"><h1>Privatnost</h1></header><article class="wrap prose single"><h2>Podaci iz upita</h2><p>Kontakt i opis motora koriste se za odgovor na pitanje i dogovor o servisu. Uz upit možete dodati fotografiju pločice. U kadru zadržite samo uređaj, bez ljudi, dokumenata ili podataka drugih osoba.</p><p>Pre slanja fotografija se obrađuje i uklanjaju se prateći metapodaci. Upit se prosleđuje na servisni e-mail preko usluge Resend. Sajt ne pravi javnu galeriju niti bazu poslatih fotografija. Podaci iz upita ne šalju se analitici.</p><h2>Statistika poseta</h2><p>Ako je statistika dostupna, uključuje se tek kada je dozvolite u podnožju. Izbor se čuva u pregledaču. Možete ga promeniti u istom meniju.</p><h2>Kontakt u vezi sa podacima</h2>@if(business.name){<p>{{business.name}}</p>}@if(business.email){<p>Za pristup podacima, ispravku ili zahtev za brisanje pišite na <a [href]="'mailto:'+business.email">{{business.email}}</a>.</p>}@else{<p>Dostupne načine obraćanja možete proveriti na <a href="/kontakt">stranici za kontakt</a>.</p>}</article>}
-@default{<div class="wrap page-title"><h1>Stranica nije pronađena</h1><p>Proverite adresu ili nastavite na početnu stranicu.</p><a class="btn copper" href="/">Na početnu →</a></div>}
+<div class="wrap"><vm-crumb /></div>
+@switch (page.kind) {
+  @case ('service') {
+    <header class="wrap page-title">
+      <h1>Servis elektromotora</h1>
+      <p>
+        Motor koji bruji, teško kreće ili se pregreva zahteva pregled. Dobar
+        opis ponašanja pomaže da se odredi šta prvo treba proveriti.
+      </p>
+    </header>
+    <div class="wrap columns">
+      <article class="prose">
+        <h2>Od simptoma do pregleda</h2>
+        <p>
+          Zabeležite kada je motor poslednji put radio uobičajeno, šta je
+          pokretao i da li je do promene došlo naglo. Ako se oseća paljevina,
+          čuje struganje ili se zaštita ponovo aktivira, zaustavite uređaj i
+          prepustite proveru stručnoj osobi.
+        </p>
+        <table>
+          <caption>
+            Šta reći servisu
+          </caption>
+          <thead>
+            <tr>
+              <th>Šta ste primetili</th>
+              <th>Koristan detalj</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Motor se zaustavlja</td>
+              <td>Odmah pri pokretanju ili posle određenog vremena?</td>
+            </tr>
+            <tr>
+              <td>Promenio se zvuk</td>
+              <td>Da li se zvuk menja sa opterećenjem?</td>
+            </tr>
+            <tr>
+              <td>Aktivira se zaštita</td>
+              <td>Koji uređaj se isključio i šta je prethodilo prekidu?</td>
+            </tr>
+          </tbody>
+        </table>
+        <h2>Popravka, viklovanje ili remont</h2>
+        <p>
+          Pregled obuhvata procenu električnog i mehaničkog stanja. Uzrok može
+          biti u namotaju, ležajevima, napajanju ili uređaju koji motor pokreće.
+          Miris ili zvuk sami po sebi nisu dovoljni za odluku o premotavanju.
+        </p>
+        <p>
+          Kod viklovanja se oštećeni namotaj zamenjuje novim. Remont može
+          obuhvatiti i druge zahvate, poput zamene ležajeva ili popravke
+          ležišta. Tražite da se u ponudi pojedinačno navedu predloženi radovi i
+          ispitivanja.
+        </p>
+        <h2>Pre vraćanja u pogon</h2>
+        <p>
+          Pitajte šta je utvrđeno, šta je zamenjeno i postoji li zapis o
+          završnoj proveri. Ako je kvar povezan sa opterećenjem ili napajanjem,
+          dogovorite proveru pogona pre ponovnog puštanja motora u rad.
+        </p>
+        <a href="/cenovnik">Kako se formira cena popravke →</a>
+      </article>
+      <aside class="aside">
+        <h2>Pripremite upit</h2>
+        <p>
+          Snaga, tip motora i kratak opis kvara daju servisu polazne podatke.
+        </p>
+        <a class="btn copper" href="/kontakt">Zatražite procenu ↗</a>
+      </aside>
+    </div>
+  }
+  @case ('price') {
+    <header class="wrap page-title">
+      <h1>Cena viklovanja motora</h1>
+      <p>
+        Dva motora iste snage mogu zahtevati različit obim rada. Za korisnu
+        ponudu potrebni su podaci sa pločice i opis kvara.
+      </p>
+    </header>
+    <div class="wrap columns">
+      <article class="prose">
+        <h2>Šta utiče na cenu?</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Podatak</th>
+              <th>Zašto je važan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Snaga i broj obrtaja</td>
+              <td>
+                Pomažu pri identifikaciji izvedbe motora i odgovarajućeg
+                namotaja.
+              </td>
+            </tr>
+            <tr>
+              <td>Broj faza i oznaka tipa</td>
+              <td>
+                Razlikuju monofazne i trofazne izvedbe i modele iste snage.
+              </td>
+            </tr>
+            <tr>
+              <td>Stanje posle pregleda</td>
+              <td>
+                Ležajevi, ležišta ili oštećenja kućišta mogu zahtevati dodatni
+                rad.
+              </td>
+            </tr>
+            <tr>
+              <td>Preuzimanje i ugradnja</td>
+              <td>
+                Transport, demontažu i vraćanje u pogon treba posebno
+                dogovoriti.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <h2>Kako da uporedite dve ponude</h2>
+        <p>
+          Proverite da li obe obuhvataju isti posao. Zatražite iznos za
+          viklovanje, spisak delova, cenu dodatnih zahvata, podatak o PDV-u i
+          uslove ispitivanja. Razjasnite ko odobrava radove ako se posle
+          rastavljanja otkrije još jedno oštećenje.
+        </p>
+        <h2>Primer korisnog upita</h2>
+        <blockquote>
+          „Na pločici piše 2,2 kW i 1.420 o/min. Trofazni motor pokreće
+          ventilator. Zaštita se aktivira nakon nekoliko minuta rada. Koji
+          podaci su vam još potrebni za procenu?”
+        </blockquote>
+        <p>
+          Ako ne znate snagu ili broj obrtaja, pošaljite
+          <a href="/vodici/natpisna-plocica">fotografiju natpisne pločice</a>.
+        </p>
+        <h2>Kada se dogovara rok?</h2>
+        <p>
+          Navedite do kada vam je motor potreban. Pitajte kada može na pregled,
+          kada dobijate konačnu ponudu i od kog trenutka se računa rok popravke.
+        </p>
+      </article>
+      <aside class="aside">
+        <h2>Ponuda za vaš motor</h2>
+        <p>
+          Priložite oznaku motora i navedite da li uz viklovanje treba
+          razmotriti dodatne radove.
+        </p>
+        <a class="btn copper" href="/kontakt">Pošaljite upit ↗</a>
+      </aside>
+    </div>
+  }
+  @case ('guides') {
+    <header class="wrap page-title">
+      <h1>Vodiči za elektromotore</h1>
+      <p>
+        Kako prepoznati motor i kako uporediti popravku sa zamenom pre nego što
+        dogovorite sledeći korak.
+      </p>
+    </header>
+    <div class="wrap guide-list">
+      <a href="/vodici/natpisna-plocica"
+        ><div>
+          <h2>Kako se čita natpisna pločica</h2>
+          <p>Gde pronaći snagu, napon i broj obrtaja za upit.</p>
+        </div>
+        <span aria-hidden="true">↗</span></a
+      ><a href="/vodici/popravka-ili-zamena"
+        ><div>
+          <h2>Popravka ili novi motor?</h2>
+          <p>Šta ulazi u ukupnu cenu vraćanja pogona u rad.</p>
+        </div>
+        <span aria-hidden="true">↗</span></a
+      >
+    </div>
+  }
+  @case ('article') {
+    <header class="wrap page-title">
+      <h1>
+        {{
+          page.path.endsWith('plocica')
+            ? 'Kako se čita natpisna pločica'
+            : 'Popravka ili novi motor?'
+        }}
+      </h1>
+      <p>
+        {{
+          page.path.endsWith('plocica')
+            ? 'Mala metalna pločica na kućištu sadrži podatke koji servisu pomažu da prepozna motor. Dobra fotografija često je dovoljna za prvi razgovor.'
+            : 'Cena novog elektromotora je samo jedna stavka. Uporedite ukupni trošak i vreme potrebno da mašina ponovo radi.'
+        }}
+      </p>
+    </header>
+    <div class="wrap columns">
+      <article class="prose">
+        @if (page.path.endsWith('plocica')) {
+          <h2>Oznake koje treba prepisati</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Oznaka</th>
+                <th>Značenje za upit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Tip ili model</td>
+                <td>
+                  Prepišite celu oznaku proizvođača, uključujući slova iza
+                  brojeva.
+                </td>
+              </tr>
+              <tr>
+                <td>kW</td>
+                <td>Nazivna snaga motora. Sačuvajte decimalni zarez.</td>
+              </tr>
+              <tr>
+                <td>V i Hz</td>
+                <td>
+                  Nazivni napon i frekvencija. Ako ima više redova,
+                  fotografišite sve redove zajedno.
+                </td>
+              </tr>
+              <tr>
+                <td>r/min ili o/min</td>
+                <td>
+                  Nazivni broj obrtaja u minuti. Prepišite stvarnu vrednost sa
+                  pločice.
+                </td>
+              </tr>
+              <tr>
+                <td>1~ ili 3~</td>
+                <td>
+                  Oznaka monofaznog ili trofaznog motora kada je proizvođač
+                  navede.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <h2>Kako fotografisati pločicu</h2>
+          <p>
+            Sačekajte da uređaj bude bezbedno zaustavljen. Snimite pločicu pravo
+            ispred sebe tako da se vide sva četiri ugla. Ako metal odbija
+            svetlost, promenite položaj telefona. Uvećajte snimak i proverite
+            možete li pročitati najmanja slova.
+          </p>
+          <p>
+            Ako bi pristup pločici zahtevao skidanje zaštite ili otvaranje
+            priključne kutije, koristite dokumentaciju uređaja. Za slanje upita
+            dovoljno je navesti i da je podatak nepoznat.
+          </p>
+          <h2>Kada postoje dva napona</h2>
+          <p>
+            Na pločici se uz različite napone mogu pojaviti oznake Δ i Y.
+            Prosledite ceo red sa naponom, strujom i frekvencijom. Izbor načina
+            povezivanja prepustite stručnoj osobi koja ima podatke o mreži i
+            pogonu.
+          </p>
+          <p>
+            Tehnički primer daje
+            <a
+              href="https://library.e.abb.com/public/aade5fe156485e36c12578be00230728/EN_ACH550_02_UM_C_LowScreenRes.pdf"
+              >ABB priručnik u odeljku o identifikaciji motora</a
+            >.
+          </p>
+        } @else {
+          <h2>Stavite obe opcije na isti papir</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Stavka</th>
+                <th>Pitanje za poređenje</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Rad i delovi</td>
+                <td>Šta obuhvata popravka i šta uključuje cena zamene?</td>
+              </tr>
+              <tr>
+                <td>Ugradnja</td>
+                <td>Odgovaraju li osovina, prirubnica, postolje i prostor?</td>
+              </tr>
+              <tr>
+                <td>Radni uslovi</td>
+                <td>Odgovaraju li brzina, način hlađenja i režim rada?</td>
+              </tr>
+              <tr>
+                <td>Zastoj</td>
+                <td>
+                  Kada motor može da se preuzme i kada je moguće puštanje u rad?
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <h2>Kada popravka zaslužuje procenu</h2>
+          <p>
+            Kod motora sa posebnom osovinom ili prirubnicom, novi model može
+            tražiti prepravku mašine. Zatražite procenu postojećeg motora i
+            proverite dostupnost zamene koja zaista odgovara priključcima i
+            radnim uslovima.
+          </p>
+          <h2>Kada razmotriti zamenu</h2>
+          <p>
+            Ako su oštećeni i namotaj i mehanički delovi, odvojeno uporedite
+            trošak svakog zahvata. Za motor koji radi mnogo sati godišnje
+            zatražite i podatke o efikasnosti ponuđene zamene. Procena potrošnje
+            traži stvarno opterećenje i sate rada.
+          </p>
+          <h2>Šta tražiti uz ponudu</h2>
+          <p>
+            Dogovorite šta će servis ispitati posle popravke, ko organizuje
+            ugradnju i šta pokrivaju uslovi garancije. Univerzalan procenat cene
+            novog motora nije dovoljan za odluku o vašem pogonu.
+          </p>
+          <p>
+            O značaju završne provere govore
+            <a
+              href="https://easa.com/training/private-webinars/article/guidelines-for-maintaining-motor-efficiency-during-rebuilding"
+              >EASA smernice za remont elektromotora</a
+            >.
+          </p>
+        }
+        <p class="byline">
+          Djordjevic · <time datetime="2026-12-08">8. decembar 2026.</time>
+        </p>
+      </article>
+      <aside class="aside">
+        <h2>Sledeći korak</h2>
+        <p>Sa podacima o motoru možete da proverite šta ulazi u ponudu.</p>
+        <a class="text-link" href="/cenovnik">Cena viklovanja →</a><br /><a
+          class="btn copper"
+          href="/kontakt"
+          >Zatražite procenu ↗</a
+        >
+      </aside>
+    </div>
+  }
+  @case ('privacy') {
+    <header class="wrap page-title"><h1>Privatnost</h1></header>
+    <article class="wrap prose single">
+      <h2>Podaci iz upita</h2>
+      <p>
+        Kontakt i opis motora koriste se za odgovor na pitanje i dogovor o
+        servisu. Uz upit možete dodati fotografiju pločice. U kadru zadržite
+        samo uređaj, bez ljudi, dokumenata ili podataka drugih osoba.
+      </p>
+      <p>
+        Pri direktnom slanju kroz obrazac fotografija se obrađuje i uklanjaju se
+        prateći metapodaci. Upit se prosleđuje na servisni e-mail preko usluge
+        Resend. Sajt ne pravi javnu galeriju niti bazu poslatih fotografija.
+        Kada se otvori vaša aplikacija za e-poštu, vi birate priloge i šaljete
+        poruku. Podaci iz upita ne šalju se analitici.
+      </p>
+      <h2>Statistika poseta</h2>
+      <p>
+        Ako je statistika dostupna, uključuje se tek kada je dozvolite u
+        podnožju. Izbor se čuva u pregledaču. Možete ga promeniti u istom
+        meniju.
+      </p>
+      <h2>Kontakt u vezi sa podacima</h2>
+      @if (business.name) {
+        <p>{{ business.name }}</p>
+      }
+      @if (business.email) {
+        <p>
+          Za pristup podacima, ispravku ili zahtev za brisanje pišite na
+          <a [href]="'mailto:' + business.email">{{ business.email }}</a>.
+        </p>
+      } @else {
+        <p>
+          Dostupne načine obraćanja možete proveriti na
+          <a href="/kontakt">stranici za kontakt</a>.
+        </p>
+      }
+    </article>
+  }
+  @default {
+    <div class="wrap page-title">
+      <h1>Stranica nije pronađena</h1>
+      <p>Proverite adresu ili nastavite na početnu stranicu.</p>
+      <a class="btn copper" href="/">Na početnu →</a>
+    </div>
+  }
 }
-

@@ -1,0 +1,21 @@
+[Unit]
+Description=Djordjevic Angular SSR
+After=network.target
+
+[Service]
+Type=simple
+User=viklovanje
+Group=viklovanje
+WorkingDirectory=/srv/viklovanjemotora/current
+Environment=NODE_ENV=production
+EnvironmentFile=/etc/viklovanjemotora.env
+ExecStart=/usr/bin/node /srv/viklovanjemotora/current/dist/viklovanjemotora/server/server.mjs
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target
