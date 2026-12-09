@@ -109,12 +109,7 @@
         <a href="/privatnost">Obrada podataka</a>
       </p>
     </fieldset>
-    <noscript
-      ><p>
-        Možete se javiti telefonom ili direktno putem e-pošte na kontakt naveden
-        uz obrazac.
-      </p></noscript
-    ><button class="btn copper" [disabled]="disabled()" type="submit">
+    <button class="btn copper" [disabled]="disabled()" type="submit">
       {{
         busy()
           ? 'Slanje je u toku…'

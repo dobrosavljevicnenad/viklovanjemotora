@@ -19,12 +19,16 @@ jobs:
           for attempt in {1..25}; do curl -fsS http://127.0.0.1:4000/ > /dev/null && break; sleep 1; done
           npm run audit
           npm run audit:browser
+      - name: Lighthouse mobile audits
+        if: ${{ !cancelled() }}
+        run: |
           mkdir -p .tmp
           for route in home cenovnik kontakt; do
             path="/$route"
             if [ "$route" = home ]; then path="/"; fi
             npx --no-install lighthouse "http://127.0.0.1:4000$path" --quiet --chrome-flags="--headless --no-sandbox" --output=json --output-path=".tmp/lighthouse-$route.json"
           done
+          node scripts/lighthouse-summary.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

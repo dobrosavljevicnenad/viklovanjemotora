@@ -92,7 +92,20 @@ try {
   await page.locator('[name=fault]').fill('Motor se zaustavlja pri radu.');
   await page.locator('[name=contact]').fill('neispravan');
   await page.locator('button[type=submit]').click();
-  await page.getByText('Unesite ispravan telefon ili e-mail.').waitFor();
+  await page
+    .getByText('Unesite ispravan telefon ili e-mail.')
+    .waitFor({ timeout: 5000 })
+    .catch(async (error) => {
+      console.error({
+        url: page.url(),
+        errors,
+        invalid: await page
+          .locator('form :invalid')
+          .evaluateAll((nodes) => nodes.map((n) => n.name)),
+        feedback: await page.locator('.feedback').allTextContents(),
+      });
+      throw error;
+    });
   assert.deepEqual(errors, []);
   assert.deepEqual(trackers, []);
   console.log(
