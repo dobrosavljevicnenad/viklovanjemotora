@@ -37,7 +37,9 @@ const request = (path) =>
 const contact = await handle(request('/kontakt?tip=trofazni'));
 assert.equal(contact.status, 200);
 assert.equal(contact.headers.get('cache-control'), 'no-store');
-assert.match(await contact.text(), /Otvorite upit u e-pošti/);
+const contactHtml = await contact.text();
+assert.match(contactHtml, /Otvorite upit u e-pošti/);
+assert.match(contactHtml, /<option[^>]*value="trofazni"[^>]*selected/);
 const miss = await handle(request('/nepostojeca-stranica'));
 assert.equal(miss.status, 404);
 assert.equal((await handle(request('/kontakt/'))).status, 308);

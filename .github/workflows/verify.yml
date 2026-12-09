@@ -23,12 +23,16 @@ jobs:
           for route in home cenovnik kontakt; do
             path="/$route"
             if [ "$route" = home ]; then path="/"; fi
-            npx --no-install lighthouse "http://127.0.0.1:4000$path" --quiet --chrome-flags="--headless" --output=json --output-path=".tmp/lighthouse-$route.json"
+            npx --no-install lighthouse "http://127.0.0.1:4000$path" --quiet --chrome-flags="--headless --no-sandbox" --output=json --output-path=".tmp/lighthouse-$route.json"
           done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: website-audits
+          include-hidden-files: true
           path: |
             .tmp/screens
             .tmp/lighthouse-*.json
+      - name: Verify the published Netlify revision
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push' && !cancelled()
+        run: node scripts/check-deploy.mjs

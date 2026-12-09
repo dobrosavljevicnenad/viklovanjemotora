@@ -32,14 +32,22 @@
           >Tip motora<select name="type">
             <option
               value="nepoznat"
-              [selected]="type !== 'trofazni' && type !== 'monofazni'"
+              [attr.selected]="
+                type !== 'trofazni' && type !== 'monofazni' ? '' : null
+              "
             >
               Nisam siguran
             </option>
-            <option value="trofazni" [selected]="type === 'trofazni'">
+            <option
+              value="trofazni"
+              [attr.selected]="type === 'trofazni' ? '' : null"
+            >
               Trofazni
             </option>
-            <option value="monofazni" [selected]="type === 'monofazni'">
+            <option
+              value="monofazni"
+              [attr.selected]="type === 'monofazni' ? '' : null"
+            >
               Monofazni
             </option>
           </select></label

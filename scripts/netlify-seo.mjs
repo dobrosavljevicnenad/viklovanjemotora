@@ -34,3 +34,5 @@ await writeFile(
     )
     .join('\n') + '\n/index.csr.html / 301!\n',
 );
+if (/^[0-9a-f]{40}$/.test(process.env.COMMIT_REF || ''))
+  await writeFile(dir + 'build-id.txt', process.env.COMMIT_REF + '\n');
