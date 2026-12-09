@@ -7,3 +7,4 @@ dist/
 *.base64
 out-tsc/
 
+.netlify/

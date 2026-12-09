@@ -1,10 +1,12 @@
 # Production deployment
 
+For the preferred Netlify deployment follow [the Netlify guide](netlify.md). The following instructions cover self-hosting.
+
 ## Hosting and DNS
 
 One maintained Linux Node process behind Caddy serves prerendered pages, request-time contact and the mail endpoint. It can share an existing server. Static hosting alone requires a separate intake service and dynamic contact implementation. A managed Node host saves OS maintenance but must support Sharp and an always-available process. Compare current monthly fees, bandwidth, mail quotas and sleep behavior before purchase.
 
-1. Create a non-root service account named viklovanje. Install supported Node 24 LTS at /usr/bin/node or edit the sample unit. Build a new release on the target Linux architecture using `npm ci && npm run lint && npm run typecheck && npm test && npm run build`. Avoid copying Windows node_modules to Linux.
+1. Create a non-root service account named viklovanje. Install supported Node 24 LTS at /usr/bin/node or edit the sample unit. Build a new release on the target Linux architecture using `npm ci && npm run lint && npm run typecheck && npm test && npm run build:node`. Avoid copying Windows node_modules to Linux.
 2. Keep dist and runtime dependencies together. Use `npm ci --omit=dev` in the runtime stage. Point /srv/viklovanjemotora/current to the tested release. Retain previous releases for rollback.
 3. Install .env.example as /etc/viklovanjemotora.env, restrict file access and supply secrets through the host. Set HOST=127.0.0.1 and PORT=4000. Install deploy/viklovanjemotora.service in /etc/systemd/system. Run `systemctl daemon-reload` and `systemctl enable --now viklovanjemotora`. For local env files use `node --env-file=.env dist/viklovanjemotora/server/server.mjs`. Do not log request bodies.
 4. Set apex A to the host IPv4, and AAAA only when IPv6 is working. Set www CNAME to the apex. Preserve MX, mail authentication and existing verification records. Open 80 and 443. Keep 4000 private.

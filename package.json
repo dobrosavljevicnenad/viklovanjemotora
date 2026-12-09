@@ -8,14 +8,17 @@
   },
   "scripts": {
     "start": "ng serve",
-    "build": "ng build",
+    "build": "ng build && node scripts/netlify-seo.mjs",
     "serve": "node dist/viklovanjemotora/server/server.mjs",
     "typecheck": "tsc -p tsconfig.app.json --noEmit",
-    "lint": "eslint src scripts",
+    "lint": "eslint src scripts netlify/functions tests",
     "test": "node --test --test-isolation=none tests/*.test.mjs",
     "audit": "node scripts/audit.mjs",
     "audit:browser": "node scripts/browser.mjs",
-    "test:http": "node scripts/test-http.mjs"
+    "test:http": "node scripts/test-http.mjs",
+    "build:netlify": "npm run build",
+    "build:node": "ng build --configuration production,node",
+    "test:netlify": "node scripts/test-netlify.mjs"
   },
   "dependencies": {
     "@angular/common": "22.3.2",
@@ -28,7 +31,8 @@
     "express": "^5.1.0",
     "rxjs": "~7.8.2",
     "sharp": "0.34.5",
-    "tslib": "^2.8.1"
+    "tslib": "^2.8.1",
+    "@netlify/angular-runtime": "4.0.0"
   },
   "devDependencies": {
     "@angular/build": "22.3.0",

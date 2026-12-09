@@ -2,6 +2,10 @@
 
 Serbian Latin-script Angular 22.3.2 site for the motor workshop in Smederevo. Seven public pages are prerendered. Contact and unknown URLs use request-time Angular SSR. Click-to-call and direct email use the owner's details. The form opens a prefilled email draft until server delivery is configured.
 
+## Netlify
+
+Za povezani Git repozitorijum Netlify koristi konfiguraciju iz [netlify.toml](netlify.toml). [Uputstvo za objavu na srpskom](docs/netlify.md).
+
 ## Setup
 
 Install Node 24.23.0 (see .nvmrc). Development dependencies also pin this runtime so npm scripts can select a compatible Node. Install from the lockfile.
@@ -17,7 +21,7 @@ Development runs on localhost:4200. For production output:
 npm run lint
 npm run typecheck
 npm test
-npm run build
+npm run build:node
 npm run serve
 ```
 

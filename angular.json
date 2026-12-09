@@ -26,7 +26,7 @@
             "server": "src/main.server.ts",
             "outputMode": "server",
             "ssr": {
-              "entry": "src/server.ts"
+              "entry": "src/netlify.server.ts"
             },
             "security": {
               "allowedHosts": ["viklovanjemotora.rs", "localhost", "127.0.0.1"]
@@ -48,7 +48,15 @@
             "development": {
               "optimization": false,
               "sourceMap": true,
-              "extractLicenses": false
+              "extractLicenses": false,
+              "ssr": {
+                "entry": "src/server.ts"
+              }
+            },
+            "node": {
+              "ssr": {
+                "entry": "src/server.ts"
+              }
             }
           },
           "defaultConfiguration": "production"

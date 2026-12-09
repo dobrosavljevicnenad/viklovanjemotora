@@ -11,7 +11,7 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - run: npm run lint && npm run typecheck && npm test && npm run build
+      - run: npm run lint && npm run typecheck && npm test && npm run build && npm run test:netlify && npm run build:node
       - run: npm run test:http
       - name: Check production responses and browser journeys
         run: |
