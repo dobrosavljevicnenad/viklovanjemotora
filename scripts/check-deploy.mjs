@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 const site = 'https://viklovanjemotora.netlify.app';
 const revision = process.env.GITHUB_SHA;
@@ -20,6 +21,13 @@ for (let attempt = 0; attempt < 15; attempt++) {
       );
       const robots = await fetch(site + '/robots.txt');
       assert.match(await robots.text(), /Sitemap:/);
+      const filename = 'google4f2f48090299a2b2.html';
+      const url = 'https://viklovanjemotora.rs/' + filename;
+      const verification = await fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(10000) });
+      assert.equal(verification.status, 200, url + ' HTTP ' + verification.status);
+      const original = await readFile(new URL('../public/' + filename, import.meta.url));
+      assert.deepEqual(Buffer.from(await verification.arrayBuffer()), original);
+      console.log('Google verification file matches the original at ' + url);
       const missing = await fetch(site + '/provera-nepostojeca-stranica');
       assert.equal(missing.status, 404);
       console.log(
