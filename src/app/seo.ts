@@ -19,7 +19,7 @@ export class Seo extends TitleStrategy {
     const absent = page.kind === 'missing';
     this.meta.updateTag({
       name: 'robots',
-      content: absent ? 'noindex, follow' : 'index, follow',
+      content: absent ? 'noindex, follow' : 'index, follow, max-image-preview:large',
     });
     let link = this.doc.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (absent) link?.remove();
@@ -31,7 +31,8 @@ export class Seo extends TitleStrategy {
       }
       link.href = url;
     }
-    const image = origin + '/media/stator-1500.webp';
+    const image = origin + '/media/bakarni-namotaji-statora.jpg';
+    const imageAlt = 'Prikaz statora elektromotora sa bakarnim namotajima';
     const social = {
       'og:site_name': brand,
       'og:title': title,
@@ -39,7 +40,10 @@ export class Seo extends TitleStrategy {
       'og:type': page.kind === 'article' ? 'article' : 'website',
       'og:locale': 'sr_RS',
       'og:image': image,
-      'og:image:alt': 'Prikaz statora elektromotora sa bakarnim namotajima',
+      'og:image:type': 'image/jpeg',
+      'og:image:width': '1200',
+      'og:image:height': '630',
+      'og:image:alt': imageAlt,
     };
     for (const [property, content] of Object.entries(social))
       this.meta.updateTag({ property, content });
@@ -50,6 +54,7 @@ export class Seo extends TitleStrategy {
       'twitter:title': title,
       'twitter:description': page.description,
       'twitter:image': image,
+      'twitter:image:alt': imageAlt,
     }))
       this.meta.updateTag({ name, content });
     if (business.searchConsole)
@@ -66,6 +71,7 @@ export class Seo extends TitleStrategy {
       '@id': orgId,
       name: business.name || brand,
       url: origin + '/',
+      logo: origin + '/media/logo-motora.png',
       foundingDate: business.founded,
       email: business.email,
       taxID: business.pib,
@@ -91,6 +97,19 @@ export class Seo extends TitleStrategy {
         publisher: { '@id': orgId },
       },
     ];
+    if (page.kind === 'home')
+      graph.push({
+        '@type': 'WebPage',
+        '@id': url + '#stranica',
+        url,
+        isPartOf: { '@id': origin + '/#sajt' },
+        primaryImageOfPage: {
+          '@type': 'ImageObject',
+          contentUrl: image,
+          width: 1200,
+          height: 630,
+        },
+      });
     if (page.path) {
       const crumbs = [{ name: 'Početna', item: origin + '/' }];
       if (page.kind === 'article')

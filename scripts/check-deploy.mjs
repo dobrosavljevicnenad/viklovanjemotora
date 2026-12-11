@@ -21,6 +21,23 @@ for (let attempt = 0; attempt < 15; attempt++) {
       );
       const robots = await fetch(site + '/robots.txt');
       assert.match(await robots.text(), /Sitemap:/);
+      const apex = 'https://viklovanjemotora.rs';
+      const page = await fetch(apex);
+      assert.equal(page.status, 200);
+      const html = await page.text();
+      const icon = '/media/logo-motora.png';
+      const preview = '/media/bakarni-namotaji-statora.jpg';
+      assert.ok(html.includes('property="og:image" content="' + apex + preview + '"'));
+      assert.ok(html.includes('href="' + icon + '"'));
+      assert.ok(html.includes('src="' + icon + '"'));
+      for (const [path, type] of [[icon, 'image/png'], [preview, 'image/jpeg']]) {
+        const response = await fetch(apex + path);
+        assert.equal(response.status, 200);
+        assert.equal(response.headers.get('content-type')?.split(';')[0], type);
+        const source = await readFile(new URL('../public' + path, import.meta.url));
+        assert.deepEqual(Buffer.from(await response.arrayBuffer()), source);
+      }
+      console.log('Public homepage, logo and sharing image verified at ' + apex);
       const filename = 'google4f2f48090299a2b2.html';
       const url = 'https://viklovanjemotora.rs/' + filename;
       const verification = await fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(10000) });
